@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data
+data/
+input/
+*.csv
+
+# Model artifacts
+models/*.h5
+models/*.keras
+models/*.pkl
+checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/

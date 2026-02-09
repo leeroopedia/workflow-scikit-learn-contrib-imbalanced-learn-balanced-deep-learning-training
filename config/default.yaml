@@ -1,0 +1,59 @@
+# Balanced Deep Learning Training - Default Configuration
+# -------------------------------------------------------
+# This configuration uses sklearn's make_classification to generate
+# a synthetic imbalanced dataset for demonstration purposes.
+
+# Data settings
+data:
+  # Number of samples in the synthetic dataset
+  n_samples: 10000
+  # Number of input features
+  n_features: 20
+  # Number of informative features
+  n_informative: 10
+  # Fraction of the majority class (creates imbalance)
+  # e.g., 0.9 means 90% majority, 10% minority
+  majority_fraction: 0.9
+  # Random seed for dataset generation
+  random_state: 42
+  # Test set fraction
+  test_size: 0.2
+
+# Model architecture
+model:
+  # List of hidden layer sizes
+  hidden_layers: [128, 64, 32]
+  # Dropout rate after each hidden layer
+  dropout_rate: 0.3
+  # Whether to use BatchNormalization
+  use_batch_norm: true
+  # Activation function for hidden layers
+  activation: "relu"
+  # Kernel initializer
+  kernel_initializer: "glorot_normal"
+
+# Training settings
+training:
+  # Number of training epochs
+  epochs: 10
+  # Batch size for the balanced generator
+  batch_size: 256
+  # Optimizer
+  optimizer: "adam"
+  # Loss function
+  loss: "binary_crossentropy"
+  # Learning rate (null = use optimizer default)
+  learning_rate: null
+  # Random seed for the balanced batch generator
+  random_state: 42
+  # Verbosity level (0=silent, 1=progress bar, 2=one line per epoch)
+  verbose: 1
+
+# Evaluation settings
+evaluation:
+  # Metrics to compute
+  metrics:
+    - "roc_auc"
+    - "accuracy"
+  # Batch size for prediction
+  predict_batch_size: 1000
