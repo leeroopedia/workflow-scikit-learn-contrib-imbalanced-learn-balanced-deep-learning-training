@@ -22,8 +22,8 @@ venv/
 Thumbs.db
 
 # Data
-data/
-input/
+/data/
+/input/
 *.csv
 
 # Model artifacts
